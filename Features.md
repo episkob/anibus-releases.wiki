@@ -15,7 +15,7 @@
 - Определение ОС по TTL и баннерам
 - Пассивный fingerprinting (Nmap-стиль)
 - Обнаружение CDN, WAF, Cloudflare
-- Детектор IoT-устройств и IP-камер (RTSP, ONVIF)
+- Детектор IoT-устройств и IP-камер (RTSP, ONVIF) *(в разработке)*
 - Детектор контейнеров (Docker, Kubernetes)
 - Определение Identity Providers (Keycloak и др.)
 
