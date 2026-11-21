@@ -1,106 +1,106 @@
-# Возможности
+# Features
 
-## Сетевое сканирование
+## Network Scanning
 
-### TCP-сканер портов
-- Многопоточное сканирование (10–500 потоков)
-- Захват баннеров и определение версий сервисов
-- Stealth-режим: подмена исходящего порта (53, 80, 443), обход файрволов
-- Маршрутизация через прокси
+### TCP Port Scanner
+- Multi-threaded scanning (10–500 threads)
+- Banner grabbing and service version detection
+- Stealth mode: source port spoofing (53, 80, 443), firewall bypass
+- Routing through proxy
 
-### UDP-сканирование
-Покрывает ключевые UDP-сервисы: DNS (53), NTP (123), SNMP (161/162), mDNS (5353), TFTP (69), DHCP (67/68), NetBIOS (137), SSDP/UPnP (1900).
+### UDP Scanning
+Covers key UDP services: DNS (53), NTP (123), SNMP (161/162), mDNS (5353), TFTP (69), DHCP (67/68), NetBIOS (137), SSDP/UPnP (1900).
 
-### Определение сервисов и fingerprinting
-- Определение ОС по TTL и баннерам
-- Пассивный fingerprinting (Nmap-стиль)
-- Обнаружение CDN, WAF, Cloudflare
-- Детектор IoT-устройств и IP-камер (RTSP, ONVIF) *(в разработке)*
-- Детектор контейнеров (Docker, Kubernetes)
-- Определение Identity Providers (Keycloak и др.)
+### Service Detection & Fingerprinting
+- OS detection via TTL analysis and banners
+- Passive fingerprinting (Nmap-style)
+- CDN, WAF and Cloudflare detection
+- IoT device and IP camera detection (RTSP, ONVIF) *(work in progress)*
+- Container detection (Docker, Kubernetes)
+- Identity Provider detection (Keycloak, etc.)
 
-## Реконгносировка
+## Reconnaissance
 
-### Пассивная реконгносировка
-- HTTP-заголовки, статус, финальный URL
-- Meta-теги, email-адреса на странице
+### Passive Recon
+- HTTP response headers, status, final URL
+- Meta tags, email addresses on page
 - `robots.txt`, `sitemap.xml`
-- Fingerprint фавикона (SHA-256)
-- Аудит флагов cookie
-- Парсинг CSP-заголовка
-- CSRF-токен
+- Favicon fingerprint (SHA-256)
+- Cookie flags audit
+- CSP header parsing
+- CSRF token extraction
 
 ### Subdomain Enumeration
-- **Пассивно**: Certificate Transparency logs (crt.sh, до 500 записей)
-- **Активно**: DNS brute-force по встроенному вордлисту (~80 ключевых слов: www, api, admin, vpn, k8s, redis, grafana…)
-- Поддержка кастомного вордлиста
-- DNS-верификация всех найденных поддоменов
+- **Passive**: Certificate Transparency logs (crt.sh, up to 500 records)
+- **Active**: DNS brute-force with a built-in wordlist (~80 keywords: www, api, admin, vpn, k8s, redis, grafana…)
+- Custom wordlist support
+- DNS verification of all discovered subdomains
 
-### DNS и сеть
+### DNS & Network
 - DNS Zone Transfer (AXFR)
 - WHOIS Lookup
 - ASN Lookup
-- Traceroute с визуализацией топологии (граф hop→hop)
-- HTTP/2 и HTTP/3 Detection
+- Traceroute with topology visualization (hop→hop graph)
+- HTTP/2 and HTTP/3 Detection
 
 ### SSL/TLS Audit
-- Обнаружение устаревших протоколов (SSLv2, SSLv3, TLS 1.0/1.1)
-- Обнаружение слабых шифров (NULL, EXPORT, RC4, DES, 3DES, MD5)
-- Анализ цепочки сертификатов: истёкшие, самоподписанные, истекающие в течение 30 дней
+- Outdated protocol detection (SSLv2, SSLv3, TLS 1.0/1.1)
+- Weak cipher detection (NULL, EXPORT, RC4, DES, 3DES, MD5)
+- Full certificate chain analysis: expired, self-signed, expiring within 30 days
 - Heartbleed checker
 
-## Веб-уязвимости
+## Web Vulnerabilities
 
-| Модуль | Описание |
-|--------|----------|
-| SQL Injection | Полный скан с кастомными payload-листами, извлечение метаданных БД |
-| XSS (Reflected) | Скан на цели и на эндпоинтах из JS-анализа |
-| CORS Misconfiguration | Проверка CORS-политик |
-| SSRF | Out-of-band детектор с локальным callback-сервером |
+| Module | Description |
+|--------|-------------|
+| SQL Injection | Full scan with custom payload lists, DB metadata extraction |
+| XSS (Reflected) | Scan on target and on endpoints from JS analysis |
+| CORS Misconfiguration | CORS policy checks |
+| SSRF | Out-of-band detector with local callback server |
 | XXE | XML External Entity |
 | SSTI | Server-Side Template Injection |
-| Path Traversal / LFI | Обход директорий |
-| Command Injection | Инъекция команд |
-| HTTP Request Smuggling | Контрабанда HTTP-запросов |
-| Host Header Injection | Инъекция в Host-заголовок |
-| IDOR Fuzzer | Перебор идентификаторов |
-| NoSQL Injection | MongoDB и др. |
-| Cache Poisoning | Отравление кэша |
-| Race Condition | Состояние гонки |
-| Mass Assignment | Массовое присвоение |
-| CRLF Injection | Инъекция CRLF |
-| OAuth/OIDC Misconfiguration | Ошибки конфигурации OAuth |
-| Prototype Pollution | Загрязнение прототипа (JS) |
-| Business Logic Audit | Аудит бизнес-логики |
-| Rate Limit Audit | Проверка ограничений частоты запросов |
-| Sensitive Data Exposure | Утечка чувствительных данных |
-| Clickjacking | Проверка X-Frame-Options |
-| Security Headers Audit | Аудит заголовков безопасности |
-| HTTP Methods Enumeration | Перечисление HTTP-методов |
-| WAF Bypass Test | Попытки обхода WAF |
-| Subdomain Takeover | Перехват поддоменов |
+| Path Traversal / LFI | Directory traversal |
+| Command Injection | OS command injection |
+| HTTP Request Smuggling | Request smuggling detection |
+| Host Header Injection | Host header manipulation |
+| IDOR Fuzzer | Object reference enumeration |
+| NoSQL Injection | MongoDB and others |
+| Cache Poisoning | Web cache poisoning |
+| Race Condition | Race condition testing |
+| Mass Assignment | Parameter binding vulnerabilities |
+| CRLF Injection | CRLF injection |
+| OAuth/OIDC Misconfiguration | OAuth flow misconfigurations |
+| Prototype Pollution | JavaScript prototype pollution |
+| Business Logic Audit | Business logic vulnerabilities |
+| Rate Limit Audit | Rate limiting checks |
+| Sensitive Data Exposure | Sensitive data leakage |
+| Clickjacking | X-Frame-Options checks |
+| Security Headers Audit | HTTP security headers audit |
+| HTTP Methods Enumeration | Allowed HTTP methods |
+| WAF Bypass Test | WAF evasion attempts |
+| Subdomain Takeover | Dangling DNS checks |
 
-## API и специализированные сканы
+## API & Specialized Scans
 
-- **GraphQL** — introspection и анализ схемы
-- **OpenAPI/Swagger** — API Security Mode по спецификации
-- **WebSocket** — детектор и аудит безопасности
-- **Directory Bruteforcer** — перебор путей
-- **Param Miner** — обнаружение скрытых HTTP-параметров
-- **Authenticated Crawl** — краулинг с аутентификацией (Basic, Bearer, Digest, Form, OAuth2, NTLM)
-- **HAR/Postman Parser** — импорт трафика из HAR-файлов и коллекций Postman
-- **Cloud Metadata Probe** — проверка метаданных облачных инстансов (AWS, GCP, Azure)
+- **GraphQL** — introspection and schema analysis
+- **OpenAPI/Swagger** — API security mode against spec
+- **WebSocket** — detection and security audit
+- **Directory Bruteforcer** — path brute-forcing
+- **Param Miner** — hidden HTTP parameter discovery
+- **Authenticated Crawl** — crawling with auth (Basic, Bearer, Digest, Form, OAuth2, NTLM)
+- **HAR/Postman Parser** — import traffic from HAR files and Postman collections
+- **Cloud Metadata Probe** — cloud instance metadata checks (AWS, GCP, Azure)
 
-## CVE и уязвимости
+## CVE & Vulnerability Intelligence
 
-- **CVE Lookup** — локальный кэш, запросы к NVD 2.0 API с CVSS v3-оценкой
-- **EPSS Scoring** — вероятность эксплуатации CVE в течение 30 дней
-- **CISA KEV** — список реально эксплуатируемых уязвимостей
+- **CVE Lookup** — local cache with NVD 2.0 API, CVSS v3 scoring
+- **EPSS Scoring** — probability of CVE exploitation within 30 days
+- **CISA KEV** — known exploited vulnerabilities list
 - **Service Misconfiguration** — Redis, MongoDB, Elasticsearch, Docker
 - **Container Exposure** — Docker API, Kubernetes API, Kubelet, etcd
 
-## Планировщик и история
+## Scheduler & History
 
-- **Scan Scheduler** — повторяющиеся сканы с заданным интервалом
-- **Scan History** — хранение истории сканов
-- **Scan Diff** — сравнение текущих результатов с ранее сохранёнными в XML
+- **Scan Scheduler** — recurring scans on a defined interval
+- **Scan History** — persistent scan history
+- **Scan Diff** — compare current results against a previously saved XML scan

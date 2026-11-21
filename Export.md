@@ -1,23 +1,23 @@
-# Экспорт результатов
+# Exporting Results
 
-## Форматы
+## Formats
 
-| Формат | Описание |
-|--------|----------|
-| **CSV** | Таблица — удобно для обработки в Excel/Python |
-| **XML** | Структурированный формат, используется для Scan Diff |
-| **HTML** | Читаемый отчёт для передачи заказчику |
-| **PDF** | Финальный отчёт для документирования |
+| Format | Description |
+|--------|-------------|
+| **CSV** | Spreadsheet — easy to process in Excel or Python |
+| **XML** | Structured format, used for Scan Diff |
+| **HTML** | Readable report for sharing with clients |
+| **PDF** | Final report for documentation |
 
-## Как экспортировать
+## How to Export
 
-Нажми **Export** на вкладке Overview или используй `Ctrl+S`.
+Click **Export** on the Overview tab or press `Ctrl+S`.
 
 ## Scan Diff
 
-Для сравнения двух сканов одной цели во времени:
-1. Сохрани первый скан в XML
-2. Запусти повторный скан
-3. Actions → Scan Diff → выбери сохранённый XML
+To compare two scans of the same target over time:
+1. Save the first scan as XML
+2. Run a new scan
+3. Actions → Scan Diff → select the saved XML
 
-Anibus покажет что изменилось: новые открытые порты, закрытые сервисы, новые уязвимости.
+Anibus will show what changed: new open ports, closed services, new vulnerabilities.

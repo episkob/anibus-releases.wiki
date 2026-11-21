@@ -1,55 +1,55 @@
-# Анализ JavaScript (JS Leaks)
+# JavaScript Analysis (JS Leaks)
 
-Модуль анализирует JavaScript-файлы цели для обнаружения утечек данных и скрытой инфраструктуры.
+This module analyzes JavaScript files on the target to discover data leaks and hidden infrastructure.
 
-## Три глубины анализа
+## Analysis Depth
 
-| Режим | Описание |
-|-------|----------|
-| **Basic** | Быстрый скан — эндпоинты и явные секреты |
-| **Deep** | Структуры данных, схемы БД, архитектурные паттерны |
-| **Comprehensive** | Полный анализ включая Source Maps |
+| Mode | Description |
+|------|-------------|
+| **Basic** | Fast scan — endpoints and obvious secrets |
+| **Deep** | Data structures, DB schemas, architectural patterns |
+| **Comprehensive** | Full analysis including Source Maps |
 
-## Что находит
+## What It Finds
 
 ### Endpoints
-API-эндпоинты с методами HTTP и параметрами запросов.
+API endpoints with HTTP methods and request parameters.
 
 ### Sensitive Info
-Секреты, жёстко заданные в коде:
-- API-ключи и токены
-- Пароли и секреты
-- Приватные ключи
+Hardcoded secrets:
+- API keys and tokens
+- Passwords and secrets
+- Private keys
 - Credentials
 
 ### Data Structures
-Структуры данных JavaScript — помогает понять модель данных приложения.
+JavaScript data structures — helps understand the application's data model.
 
 ### DB Schemas
-Инферирование схем базы данных по JS-коду (имена таблиц, полей, типы).
+Inferred database schemas from JS code (table names, field names, types).
 
 ### Architecture
-Архитектурные паттерны: фреймворки, библиотеки, внешние сервисы.
+Architectural patterns: frameworks, libraries, external services.
 
 ## Source Map Analyzer
-Если цель оставила `.map`-файлы доступными — Anibus восстанавливает исходный код и анализирует чувствительный контекст.
+If the target exposes `.map` files, Anibus recovers the original source code and analyzes sensitive context.
 
-## Аутентифицированный краулинг
-Для анализа защищённых приложений поддерживаются методы аутентификации:
+## Authenticated Crawling
+For analyzing protected applications, the following auth methods are supported:
 - Basic Auth
 - Bearer Token
 - Digest Auth
-- Form-based (логин/пароль через форму)
+- Form-based (login/password via form)
 - OAuth2
 - NTLM
 
 ## JWT Analyzer
-Извлекает и анализирует JWT-токены, найденные в JS-файлах.
+Extracts and analyzes JWT tokens found in JavaScript files.
 
 ## AI Summary
-По результатам анализа генерируется краткое резюме на английском и русском языках.
+An executive summary of findings is generated in English and Russian.
 
-## Результаты в интерфейсе
-- **Дерево структур** — иерархическое отображение найденных данных
-- **Статистика** — счётчики по каждой категории
-- **Детальный вывод** — полный текст находок
+## Results in the UI
+- **Tree view** — hierarchical display of discovered data
+- **Statistics** — counters per category
+- **Detail output** — full text of findings

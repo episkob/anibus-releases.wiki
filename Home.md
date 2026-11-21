@@ -1,37 +1,36 @@
 # Anibus
 
-**Anibus** — десктопный инструмент для комплексного анализа безопасности сетевых целей.
+**Anibus** is a desktop application for comprehensive network security analysis.
 
-Объединяет сетевой сканер портов, веб-сканер уязвимостей и платформу реконгносировки в одном JavaFX-приложении. Ориентирован на специалистов по penetration testing и bug bounty.
+It combines a port scanner, web vulnerability scanner, and reconnaissance platform in a single JavaFX application. Designed for penetration testers and bug bounty hunters.
 
-## Навигация по вики
+## Wiki
 
-- [Установка и запуск](Installation)
-- [Возможности](Features)
-- [Анализ JavaScript](JS-Analysis)
-- [Прокси и анонимность](Proxy)
-- [Экспорт результатов](Export)
+- [Installation & Usage](Installation)
+- [Features](Features)
+- [JavaScript Analysis](JS-Analysis)
+- [Proxy & Anonymity](Proxy)
+- [Exporting Results](Export)
 
-## Быстрый старт
+## Quick Start
 
 ```bash
 java -jar anibus-3.0.10000.jar
 ```
 
-Требуется **Java 21** или новее.
+Requires **Java 21** or later.
 
-## Поддерживаемые цели
+## Supported Targets
 
-- IP-адреса и доменные имена
-- Веб-приложения (HTTP/HTTPS)
-- REST API и GraphQL
-- Сетевые сервисы (TCP/UDP)
-- Контейнерная инфраструктура (Docker, Kubernetes)
-- IoT-устройства и IP-камеры
+- IP addresses and domain names
+- Web applications (HTTP/HTTPS)
+- REST APIs and GraphQL
+- Network services (TCP/UDP)
+- Container infrastructure (Docker, Kubernetes)
 
-## Технологии
+## Stack
 
 - Java 21 + JavaFX 21
-- Автономный fat-jar (без внешних зависимостей)
-- Три языка интерфейса: English, Italiano, Русский
-- Тёмная и светлая темы
+- Standalone fat-jar (no external dependencies)
+- Interface languages: English, Italiano, Русский
+- Dark and light themes

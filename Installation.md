@@ -1,42 +1,42 @@
-# Установка и запуск
+# Installation & Usage
 
-## Требования
+## Requirements
 
-- **Java 21** или новее ([скачать](https://adoptium.net/))
-- 512 МБ RAM минимум
-- Сеть (для активных сканов)
+- **Java 21** or later ([download](https://adoptium.net/))
+- 512 MB RAM minimum
+- Network access (for active scans)
 
-## Скачать
+## Download
 
-Скачай последний `anibus-X.X.X.jar` со страницы [Releases](https://github.com/episkob/anibus-releases/releases).
+Grab the latest `anibus-X.X.X.jar` from the [Releases](https://github.com/episkob/anibus-releases/releases) page.
 
-## Запуск
+## Run
 
 ```bash
 java -jar anibus-3.0.10000.jar
 ```
 
-## Горячие клавиши
+## Keyboard Shortcuts
 
-| Клавиша | Действие |
-|---------|----------|
-| `F5` | Запустить скан |
-| `Escape` | Остановить скан |
-| `Ctrl+S` | Экспорт результатов |
-| `Ctrl+L` | Очистить консоль |
-| `Ctrl+F` | Поиск в консоли |
+| Key | Action |
+|-----|--------|
+| `F5` | Start scan |
+| `Escape` | Stop scan |
+| `Ctrl+S` | Export results |
+| `Ctrl+L` | Clear console |
+| `Ctrl+F` | Search in console |
 
-## Вордлисты (опционально)
+## Wordlists (optional)
 
-Для расширенных сканов можно загрузить собственные вордлисты через меню **Actions → Wordlists**:
+Load custom wordlists via **Actions → Wordlists**:
 
-- **Subdomain wordlist** — для перебора поддоменов (`.txt`, `.lst`)
-- **SQLi payloads** — для SQL Injection сканера
-- **Endpoints** — для перебора путей
+- **Subdomain wordlist** — for subdomain brute-force (`.txt`, `.lst`)
+- **SQLi payloads** — for the SQL Injection scanner
+- **Endpoints** — for directory brute-forcing
 
-## Первый скан
+## First Scan
 
-1. Введи цель в поле хоста (IP, домен или URL)
-2. Укажи диапазон портов (например `1-10000`)
-3. Настрой количество потоков (по умолчанию 100)
-4. Нажми **Start Scan** или `F5`
+1. Enter a target in the host field (IP, domain, or URL)
+2. Set the port range (e.g. `1-10000`)
+3. Set thread count (default: 100)
+4. Click **Start Scan** or press `F5`
