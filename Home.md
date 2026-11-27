@@ -11,11 +11,12 @@ It combines a port scanner, web vulnerability scanner, and reconnaissance platfo
 - [JavaScript Analysis](JS-Analysis)
 - [Proxy & Anonymity](Proxy)
 - [Exporting Results](Export)
+- [Release Notes](Release-Notes) — version history & changelog
 
 ## Quick Start
 
 ```bash
-java -jar anibus-3.0.10000.jar
+java -jar anibus-3.0.10020.jar
 ```
 
 Requires **Java 21** or later.
